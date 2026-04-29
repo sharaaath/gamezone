@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "To clear old localStorage data, please:"
+echo "1. Clear your browser's cache/localStorage for this application"
+echo "2. Or manually clear localStorage in browser DevTools (F12 > Application > Storage > Clear)"
+echo "This ensures a fresh start after reinstallation."
+exit 0

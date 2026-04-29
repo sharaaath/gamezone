@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=GameZone
+Exec=xdg-open /usr/share/gamezone/index.html
+Icon=/usr/share/icons/hicolor/256x256/apps/gamezone.png
+Category=Game
+Terminal=false

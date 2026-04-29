@@ -1,0 +1,8 @@
+Package: gamezone
+Version: 1.0.0
+Architecture: all
+Maintainer: Desktop Games
+Description: Browser-based gaming platform with TicTacToe, Sudoku and Chess games
+Section: games
+Priority: optional
+Depends: bash

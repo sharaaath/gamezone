@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+package.json
+package-lock.json
+
+# Build output
+*.deb
+*.rpm
+*.AppImage
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test reports (keep test files, not html reports)
+testing/test-reports/*.html
+testing/test-reports/**/*.html
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Local data (in browser)
+# Note: localStorage data is in browser, not in repo
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp

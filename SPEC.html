@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone - Project Specification</title>
+    <style>
+        :root {
+            --primary-green: #27ae60;
+            --accent-yellow: #f1c40f;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --light-text: #ecf0f1;
+            --muted-text: #95a5a6;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid var(--primary-green);
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 48px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: var(--accent-yellow);
+            font-size: 20px;
+        }
+        h2 {
+            color: var(--primary-green);
+            font-size: 28px;
+            margin: 30px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--muted-text);
+        }
+        h3 {
+            color: var(--accent-yellow);
+            font-size: 20px;
+            margin: 20px 0 10px;
+        }
+        p, li {
+            margin-bottom: 10px;
+            color: var(--light-text);
+        }
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--card-bg);
+        }
+        th {
+            background: var(--primary-green);
+            color: var(--light-text);
+        }
+        tr:nth-child(even) {
+            background: var(--card-bg);
+        }
+        code {
+            background: var(--card-bg);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--accent-yellow);
+        }
+        .workflow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .workflow-step {
+            background: var(--primary-green);
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .workflow-arrow {
+            color: var(--accent-yellow);
+            font-size: 24px;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0;
+        }
+        .check {
+            color: var(--primary-green);
+        }
+        .folder-tree {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid var(--muted-text);
+            color: var(--muted-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GameZone</h1>
+            <p class="subtitle">Cross-Platform Browser-Based Gaming Platform</p>
+        </header>
+
+        <section>
+            <h2>1. Project Overview</h2>
+            <h3>Project Name</h3>
+            <p><strong>GameZone</strong> - A Cross-Platform Browser-Based Gaming Platform</p>
+            
+            <h3>Project Type</h3>
+            <p>Web-based gaming application (HTML/CSS/JavaScript)</p>
+            
+            <h3>Core Functionality</h3>
+            <p>A modular gaming platform that runs in any modern web browser, featuring classic games like TicTacToe, Sudoku, and Chess, with expandable architecture for future games (Checkers, Connect Four, etc.).</p>
+            
+            <h3>Target Users</h3>
+            <ul>
+                <li>Casual gamers looking for quick browser-based entertainment</li>
+                <li>Single players wanting to play against AI</li>
+                <li>Two players wanting to play on the same device</li>
+                <li>Single user (no user system)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Technology Stack</h2>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Technology</th>
+                </tr>
+                <tr>
+                    <td>Frontend</td>
+                    <td>HTML5, CSS3, JavaScript (ES6+)</td>
+                </tr>
+                <tr>
+                    <td>Testing</td>
+                    <td>Python 3, Selenium/Playwright</td>
+                </tr>
+                <tr>
+                    <td>Build & Packaging</td>
+                    <td>dpkg-deb, Desktop launcher files</td>
+                </tr>
+                <tr>
+                    <td>Icons</td>
+                    <td>SVG, PNG (multiple sizes)</td>
+                </tr>
+                <tr>
+                    <td>Platform Support</td>
+                    <td>Linux (.deb), Any modern browser</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>3. UI/UX Specification</h2>
+            
+            <h3>3.1 Screen Flow</h3>
+            <div class="workflow">
+                <span class="workflow-step">Page1</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Page2</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Select</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Games</span>
+            </div>
+            <p><strong>TicTacToe Flow:</strong> Page1 (Main Menu) → Page2 (Game Selection) → Select (Mode) → Game Screen → End Game</p>
+            <p><strong>Sudoku Flow:</strong> Page1 (Main Menu) → Page2 (Game Selection) → Load Screen → Difficulty → Game Screen → End Game</p>
+            <p><strong>Chess Flow:</strong> Page1 (Main Menu) → Page2 (Game Selection) → Load Screen → Mode → Difficulty → Game Screen → End Game</p>
+
+            <h3>3.2 Color Palette</h3>
+            <table>
+                <tr>
+                    <th>Color</th>
+                    <th>Hex Code</th>
+                    <th>Usage</th>
+                </tr>
+                <tr>
+                    <td>Primary Green</td>
+                    <td><code>#27ae60</code></td>
+                    <td>Buttons, highlights</td>
+                </tr>
+                <tr>
+                    <td>Accent Yellow</td>
+                    <td><code>#f1c40f</code></td>
+                    <td>Hover, accents</td>
+                </tr>
+                <tr>
+                    <td>Dark Background</td>
+                    <td><code>#1a1a2e</code></td>
+                    <td>Main background</td>
+                </tr>
+                <tr>
+                    <td>Card Background</td>
+                    <td><code>#16213e</code></td>
+                    <td>Panels, cards</td>
+                </tr>
+                <tr>
+                    <td>Light Text</td>
+                    <td><code>#ecf0f1</code></td>
+                    <td>Primary text</td>
+                </tr>
+                <tr>
+                    <td>Muted Text</td>
+                    <td><code>#95a5a6</code></td>
+                    <td>Secondary text</td>
+                </tr>
+            </table>
+
+            <h3>3.3 Typography</h3>
+            <table>
+                <tr>
+                    <th>Element</th>
+                    <th>Size</th>
+                </tr>
+                <tr>
+                    <td>Title</td>
+                    <td>48px</td>
+                </tr>
+                <tr>
+                    <td>Heading</td>
+                    <td>24px</td>
+                </tr>
+                <tr>
+                    <td>Body</td>
+                    <td>16px</td>
+                </tr>
+                <tr>
+                    <td>Button</td>
+                    <td>18px</td>
+                </tr>
+            </table>
+
+            <h3>3.4 Application Icon</h3>
+            <table>
+                <tr>
+                    <th>Element</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Design</td>
+                    <td>Round circle with joystick inside</td>
+                </tr>
+                <tr>
+                    <td>Green Circle</td>
+                    <td><code>#27ae60</code></td>
+                </tr>
+                <tr>
+                    <td>Yellow Joystick</td>
+                    <td><code>#f1c40f</code></td>
+                </tr>
+                <tr>
+                    <td>Sizes</td>
+                    <td>256x256, 48x48, 32x32, 16x16</td>
+                </tr>
+            </table>
+
+            <h3>3.5 Back Button UI Component</h3>
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Position</td>
+                    <td>Fixed at top-left corner</td>
+                </tr>
+                <tr>
+                    <td>Visibility</td>
+                    <td>Consistent across all screens</td>
+                </tr>
+                <tr>
+                    <td>Animation</td>
+                    <td>No animation from center (direct display)</td>
+                </tr>
+                <tr>
+                    <td>Style</td>
+                    <td>Green background, white arrow/text</td>
+                </tr>
+            </table>
+
+            <h3>3.6 Game Selection Hover</h3>
+            <table>
+                <tr>
+                    <th>Game Option</th>
+                    <th>Hover Behavior</th>
+                </tr>
+                <tr>
+                    <td>TicTacToe</td>
+                    <td>Scale up + Green background</td>
+                </tr>
+                <tr>
+                    <td>Sudoku</td>
+                    <td>Scale up + Green background</td>
+                </tr>
+                <tr>
+                    <td>Chess</td>
+                    <td>Scale up + Green background</td>
+                </tr>
+                <tr>
+                    <td>Styling Consistency</td>
+                    <td>All game options use identical hover effects</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>4. Functionality Specification</h2>
+            
+            <h3>4.1 TicTacToe Game</h3>
+            <table>
+                <tr>
+                    <th>Level</th>
+                    <th>Algorithm</th>
+                    <th>Behavior</th>
+                </tr>
+                <tr>
+                    <td>Easy</td>
+                    <td>Random Selection</td>
+                    <td>Completely random moves</td>
+                </tr>
+                <tr>
+                    <td>Medium</td>
+                    <td>Mixed Strategy</td>
+                    <td>70% random, 30% smart</td>
+                </tr>
+                <tr>
+                    <td>Hard</td>
+                    <td>Minimax Algorithm</td>
+                    <td>Unbeatable AI</td>
+                </tr>
+            </table>
+            <p><strong>Win Message:</strong> Display winner announcement on game end</p>
+            <p><strong>Modes:</strong> Single Player (vs AI), Multiplayer (Two players, same device)</p>
+
+            <h3>4.2 Sudoku Game</h3>
+            <table>
+                <tr>
+                    <th>Level</th>
+                    <th>Display</th>
+                </tr>
+                <tr>
+                    <td>Easy</td>
+                    <td>Easy</td>
+                </tr>
+                <tr>
+                    <td>Medium</td>
+                    <td>Medium</td>
+                </tr>
+                <tr>
+                    <td>Hard</td>
+                    <td>Hard</td>
+                </tr>
+            </table>
+
+            <h3>4.3 Sudoku Rules</h3>
+            <ul>
+                <li>9x9 grid divided into 3x3 subgrids</li>
+                <li>Fill with numbers 1-9</li>
+                <li>Each row must contain 1-9 without repeats</li>
+                <li>Each column must contain 1-9 without repeats</li>
+                <li>Each 3x3 subgrid must contain 1-9 without repeats</li>
+                <li>Player fills remaining empty cells</li>
+                <li>Auto-verify solution on completion</li>
+            </ul>
+            <p><strong>Win Message:</strong> Display completion message on puzzle solve</p>
+            <p><strong>Save/Continue:</strong> localStorage for game progress persistence</p>
+            <p><strong>Exit Options:</strong> Exit (discard) or Save & Exit (persist progress)</p>
+
+            <h3>4.4 TicTacToe Rules</h3>
+            <ul>
+                <li>Two players: X and O</li>
+                <li>X always goes first</li>
+                <li>Players alternate turns</li>
+                <li>Win: 3 in a row (horizontal, vertical, diagonal)</li>
+                <li>Draw: Board full with no winner</li>
+            </ul>
+            <p><strong>Win Message:</strong> Display winner announcement on game end</p>
+
+            <h3>4.5 Chess Game</h3>
+            <table>
+                <tr>
+                    <th>Level</th>
+                    <th>Algorithm</th>
+                    <th>Behavior</th>
+                </tr>
+                <tr>
+                    <td>Easy</td>
+                    <td>Random Selection</td>
+                    <td>Random legal moves</td>
+                </tr>
+                <tr>
+                    <td>Medium</td>
+                    <td>Position Evaluation</td>
+                    <td>Basic piece-square tables</td>
+                </tr>
+                <tr>
+                    <td>Hard</td>
+                    <td>Minimax with Alpha-Beta</td>
+                    <td>3-4 ply search, strategic play</td>
+                </tr>
+            </table>
+
+            <h3>4.6 Chess Rules</h3>
+            <ul>
+                <li>Standard 8x8 chess board</li>
+                <li>White pieces (bottom) vs Black pieces (top)</li>
+                <li>White always moves first</li>
+                <li>Pieces: King (K), Queen (Q), Rook (R), Bishop (B), Knight (N), Pawn (P)</li>
+                <li>Win conditions: Checkmate, Stalemate</li>
+                <li>Special moves: Castling, En Passant, Pawn Promotion</li>
+            </ul>
+            <p><strong>Win Message:</strong> Display winner/checkmate announcement</p>
+            <p><strong>Save/Continue:</strong> localStorage for game state (board, turn, castling rights, en passant)</p>
+
+            <h3>4.7 Chess Features</h3>
+            <ul>
+                <li>Visual move validation (highlight valid moves)</li>
+                <li>Check indicator</li>
+                <li>Move history display</li>
+                <li>Capture tracking</li>
+            </ul>
+
+            <h3>4.8 Features Implemented</h3>
+            <ul>
+                <li>All 3 games fully playable: TicTacToe, Sudoku, Chess</li>
+                <li>Win messages for all games</li>
+                <li>Statistics tracking (single user)</li>
+                <li>No ESC key binding (removed)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Project Structure</h2>
+            <div class="folder-tree">/home/lab-pc5/desktop-games/
+├── SPEC.md                     # Specification document
+├── SPEC.html                   # HTML version of spec
+├── agents/                     # Agent workflow files
+│   ├── agents.md
+│   ├── manager.md
+│   ├── developer.md
+│   ├── reviewer.md
+│   ├── tester.md
+│   └── package.md
+├── project/                    # Main application files
+│   ├── index.html
+│   ├── game.js
+│   └── game.css
+├── testing/                    # Test suite
+│   ├── run_tests.py
+│   ├── test-reports/
+│   └── test_files/            # 37 test files
+│       ├── tictactoe_*.py     # 10 test files
+│       ├── sudoku_*.py        # 7 test files
+│       └── chess_*.py         # 9 test files
+└── packaging/                  # Distribution files
+    ├── gamezone-icon.svg
+    ├── gamezone-icon.png
+    ├── gamezone_1.2.0_all.deb
+    └── usr/</div>
+        </section>
+
+        <section>
+            <h2>6. Agent Workflow</h2>
+            
+            <h3>6.1 Agent Files</h3>
+            <table>
+                <tr>
+                    <th>Agent</th>
+                    <th>Specification File</th>
+                </tr>
+                <tr>
+                    <td>Manager</td>
+                    <td>agents/manager.md</td>
+                </tr>
+                <tr>
+                    <td>Developer</td>
+                    <td>agents/developer.md</td>
+                </tr>
+                <tr>
+                    <td>Reviewer</td>
+                    <td>agents/reviewer.md</td>
+                </tr>
+                <tr>
+                    <td>Tester</td>
+                    <td>agents/tester.md</td>
+                </tr>
+                <tr>
+                    <td>Package</td>
+                    <td>agents/package.md</td>
+                </tr>
+            </table>
+
+            <h3>6.2 Workflow</h3>
+            <div class="workflow">
+                <span class="workflow-step">User Input</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Manager</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Refers Agent File</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Developer</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Reviewer</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Tester</span>
+                <span class="workflow-arrow">→</span>
+                <span class="workflow-step">Package</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Testing</h2>
+            
+            <h3>7.1 Test Suite Statistics</h3>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Test Files</th>
+                    <th>Estimated Tests</th>
+                </tr>
+                <tr>
+                    <td>TicTacToe</td>
+                    <td>10</td>
+                    <td>~30</td>
+                </tr>
+                <tr>
+                    <td>Sudoku</td>
+                    <td>7</td>
+                    <td>~25</td>
+                </tr>
+                <tr>
+                    <td>Chess</td>
+                    <td>9</td>
+                    <td>~30</td>
+                </tr>
+                <tr>
+                    <td>UI/UX</td>
+                    <td>2</td>
+                    <td>~10</td>
+                </tr>
+                <tr>
+                    <td><strong>Total</strong></td>
+                    <td><strong>28</strong></td>
+                    <td><strong>~95</strong></td>
+                </tr>
+            </table>
+
+            <h3>7.2 Running Tests</h3>
+            <p>Run all tests:</p>
+            <code>cd /home/lab-pc5/desktop-games/testing && python3 run_tests.py</code>
+            <p>Run individual test file:</p>
+            <code>cd /home/lab-pc5/desktop-games/testing && python3 test_files/tictactoe_mainmenu.py</code>
+        </section>
+
+        <section>
+            <h2>8. Package Specification</h2>
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Package Name</td>
+                    <td>gamezone</td>
+                </tr>
+                <tr>
+                    <td>Version</td>
+                    <td>1.2.0</td>
+                </tr>
+                <tr>
+                    <td>Architecture</td>
+                    <td>all</td>
+                </tr>
+                <tr>
+                    <td>Section</td>
+                    <td>games</td>
+                </tr>
+                <tr>
+                    <td>Install Path</td>
+                    <td>/usr/share/gamezone/</td>
+                </tr>
+            </table>
+
+            <h3>Desktop Launcher</h3>
+            <ul>
+                <li>Name: GameZone</li>
+                <li>Exec: xdg-open /usr/share/gamezone/index.html</li>
+                <li>Icon: /usr/share/icons/hicolor/256x256/apps/gamezone.png</li>
+                <li>Categories: Game</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>9. Future Enhancements</h2>
+            <h3>Planned Games</h3>
+            <ul>
+                <li>Checkers</li>
+                <li>Connect Four</li>
+            </ul>
+            
+            <h3>Planned Features</h3>
+            <ul>
+                <li>Online multiplayer</li>
+                <li>Sound settings</li>
+                <li>Theme customization</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>10. Acceptance Criteria</h2>
+            
+            <h3>Functional</h3>
+            <div class="check-item"><span class="check">✓</span> Main menu with Play/Statistics/Quit</div>
+            <div class="check-item"><span class="check">✓</span> Game selection (TicTacToe + Sudoku + Chess)</div>
+            <div class="check-item"><span class="check">✓</span> Mode selection (Single/Multiplayer)</div>
+            <div class="check-item"><span class="check">✓</span> Difficulty selection (Easy/Medium/Hard)</div>
+            <div class="check-item"><span class="check">✓</span> TicTacToe gameplay works correctly</div>
+            <div class="check-item"><span class="check">✓</span> TicTacToe: Win messages</div>
+            <div class="check-item"><span class="check">✓</span> TicTacToe: AI (Easy/Medium/Hard)</div>
+            <div class="check-item"><span class="check">✓</span> TicTacToe: Multiplayer mode</div>
+            <div class="check-item"><span class="check">✓</span> Sudoku gameplay works correctly</div>
+            <div class="check-item"><span class="check">✓</span> Sudoku: Win messages</div>
+            <div class="check-item"><span class="check">✓</span> Sudoku: Save/Continue functionality</div>
+            <div class="check-item"><span class="check">✓</span> Sudoku: Exit with confirmation</div>
+            <div class="check-item"><span class="check">✓</span> Chess gameplay works correctly</div>
+            <div class="check-item"><span class="check">✓</span> Chess: Win messages</div>
+            <div class="check-item"><span class="check">✓</span> Chess: AI (Easy/Medium/Hard)</div>
+            <div class="check-item"><span class="check">✓</span> Chess: Multiplayer mode</div>
+            <div class="check-item"><span class="check">✓</span> Chess: Save/Continue functionality</div>
+            <div class="check-item"><span class="check">✓</span> Chess: Checkmate/Stalemate detection</div>
+            <div class="check-item"><span class="check">✓</span> Statistics tracking (single user)</div>
+            <div class="check-item"><span class="check">✓</span> No ESC key binding (removed)</div>
+            
+            <h3>Visual</h3>
+            <div class="check-item"><span class="check">✓</span> Green + Yellow color scheme</div>
+            <div class="check-item"><span class="check">✓</span> Clean difficulty display (no descriptions)</div>
+            <div class="check-item"><span class="check">✓</span> Modern dark theme</div>
+            <div class="check-item"><span class="check">✓</span> Custom joystick icon in circle</div>
+            <div class="check-item"><span class="check">✓</span> Back button fixed at top-left corner</div>
+            <div class="check-item"><span class="check">✓</span> Game selection hover: all options have green highlight</div>
+            <div class="check-item"><span class="check">✓</span> Button hover animations</div>
+            <div class="check-item"><span class="check">✓</span> Win celebration effects</div>
+            
+            <h3>Packaging</h3>
+            <div class="check-item"><span class="check">✓</span> .deb package created (v1.2.0)</div>
+            <div class="check-item"><span class="check">✓</span> Desktop launcher works</div>
+            <div class="check-item"><span class="check">✓</span> Custom icon appears in menu</div>
+            <div class="check-item"><span class="check">✓</span> Application installs correctly</div>
+            
+            <h3>Testing</h3>
+            <div class="check-item"><span class="check">✓</span> 28 Python test files created</div>
+            <div class="check-item"><span class="check">✓</span> ~95 tests total</div>
+            <div class="check-item"><span class="check">✓</span> Individual test files runnable</div>
+            <div class="check-item"><span class="check">✓</span> Combined test report generated</div>
+        </section>
+
+        <footer>
+            <p>GameZone v1.2.0 | 2026-04-29</p>
+            <p>A Cross-Platform Browser-Based Gaming Platform</p>
+            <p>Release: Final - All games complete with comprehensive tests</p>
+        </footer>
+    </div>
+</body>
+</html>
