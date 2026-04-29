@@ -85,4 +85,4 @@ MIT License
 
 ## Author
 
-GameZone Development Team
+Sharath
